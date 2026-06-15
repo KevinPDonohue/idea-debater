@@ -18,8 +18,6 @@
       --accent: #00ff88;
       --accent-dim: #00ff8833;
       --warn: #ff6b35;
-      --info: #4fc3f7;
-      --purple: #bb86fc;
       --yellow: #ffd54f;
       --font: 'Courier New', Courier, monospace;
     }
@@ -33,143 +31,12 @@
       flex-direction: column;
     }
 
-    /* AUTH SCREEN */
-    #auth-screen {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 1;
-      padding: 2rem;
-    }
-
-    .auth-box {
-      width: 100%;
-      max-width: 400px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 2rem;
-    }
-
-    .auth-box h1 {
-      color: var(--accent);
-      font-size: 1.4rem;
-      margin-bottom: 0.25rem;
-      letter-spacing: 0.1em;
-    }
-
-    .auth-box p.sub {
-      color: var(--muted);
-      font-size: 0.8rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .tab-row {
-      display: flex;
-      gap: 0;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .tab-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: var(--font);
-      font-size: 0.85rem;
-      padding: 0.5rem 1rem;
-      cursor: pointer;
-      border-bottom: 2px solid transparent;
-      margin-bottom: -1px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .tab-btn.active {
-      color: var(--accent);
-      border-bottom-color: var(--accent);
-    }
-
-    .form-group {
-      margin-bottom: 1rem;
-    }
-
-    label {
-      display: block;
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    input[type="email"],
-    input[type="password"],
-    textarea {
-      width: 100%;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 0.9rem;
-      padding: 0.6rem 0.8rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input:focus, textarea:focus {
-      border-color: var(--accent);
-    }
-
-    .btn {
-      background: none;
-      border: 1px solid var(--accent);
-      color: var(--accent);
-      font-family: var(--font);
-      font-size: 0.85rem;
-      padding: 0.6rem 1.2rem;
-      cursor: pointer;
-      letter-spacing: 0.05em;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .btn:hover {
-      background: var(--accent);
-      color: var(--bg);
-    }
-
-    .btn:disabled {
-      opacity: 0.4;
-      cursor: not-allowed;
-    }
-
-    .btn-full { width: 100%; }
-
-    .btn-danger {
-      border-color: var(--warn);
-      color: var(--warn);
-    }
-
-    .btn-danger:hover {
-      background: var(--warn);
-      color: var(--bg);
-    }
-
-    .auth-error {
-      color: var(--warn);
-      font-size: 0.8rem;
-      margin-top: 0.75rem;
-      min-height: 1rem;
-    }
-
-    /* APP SCREEN */
-    #app-screen { display: none; flex-direction: column; flex: 1; }
-
     /* HEADER */
     header {
       border-bottom: 1px solid var(--border);
       padding: 0.75rem 1.5rem;
       display: flex;
       align-items: center;
-      justify-content: space-between;
       background: var(--surface);
     }
 
@@ -177,17 +44,6 @@
       color: var(--accent);
       font-size: 1rem;
       letter-spacing: 0.1em;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .user-email {
-      color: var(--muted);
-      font-size: 0.75rem;
     }
 
     /* MAIN LAYOUT */
@@ -257,9 +113,7 @@
       justify-content: space-between;
     }
 
-    .score-badge {
-      color: var(--accent);
-    }
+    .score-badge { color: var(--accent); }
 
     /* CONTENT */
     .content {
@@ -279,27 +133,51 @@
     }
 
     .input-area label {
+      display: block;
       color: var(--accent);
       font-size: 0.75rem;
       margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
-    textarea#idea-input {
+    textarea {
+      width: 100%;
       height: 80px;
       resize: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--font);
+      font-size: 0.9rem;
+      padding: 0.6rem 0.8rem;
+      outline: none;
+      transition: border-color 0.2s;
       margin-bottom: 0.75rem;
     }
 
-    .input-actions {
-      display: flex;
-      gap: 0.75rem;
+    textarea:focus { border-color: var(--accent); }
+    textarea:disabled { opacity: 0.5; }
+
+    .input-actions { display: flex; gap: 0.75rem; }
+
+    .btn {
+      background: none;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--font);
+      font-size: 0.85rem;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      letter-spacing: 0.05em;
+      transition: background 0.2s, color 0.2s;
     }
 
+    .btn:hover { background: var(--accent); color: var(--bg); }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
     /* AGENT CARDS */
-    .agents-grid {
-      display: grid;
-      gap: 0.75rem;
-    }
+    .agents-grid { display: grid; gap: 0.75rem; }
 
     .agent-card {
       border: 1px solid var(--border);
@@ -312,9 +190,7 @@
       background: var(--surface2);
     }
 
-    .agent-card.done {
-      border-color: var(--border-active);
-    }
+    .agent-card.done { border-color: var(--border-active); }
 
     .agent-header {
       padding: 0.6rem 0.75rem;
@@ -325,10 +201,7 @@
       font-size: 0.8rem;
     }
 
-    .agent-name {
-      font-weight: bold;
-      letter-spacing: 0.05em;
-    }
+    .agent-name { font-weight: bold; letter-spacing: 0.05em; }
 
     .agent-status {
       margin-left: auto;
@@ -337,7 +210,6 @@
     }
 
     .agent-card.active .agent-status { color: var(--accent); }
-    .agent-card.done .agent-status { color: var(--muted); }
 
     .agent-body {
       padding: 0.75rem;
@@ -350,9 +222,7 @@
     }
 
     .agent-card.active .agent-body,
-    .agent-card.done .agent-body {
-      color: var(--text);
-    }
+    .agent-card.done .agent-body { color: var(--text); }
 
     .thinking {
       display: inline-block;
@@ -364,15 +234,8 @@
       50% { opacity: 0; }
     }
 
-    /* RANKER CARD */
-    .agent-card.ranker-card .agent-body {
-      display: none;
-    }
-
-    .ranker-scores {
-      padding: 0.75rem;
-      display: none;
-    }
+    /* RANKER SCORES */
+    .ranker-scores { padding: 0.75rem; display: none; }
 
     .scores-grid {
       display: grid;
@@ -395,15 +258,8 @@
       margin-bottom: 0.25rem;
     }
 
-    .score-value {
-      font-size: 1.2rem;
-      color: var(--accent);
-    }
-
-    .score-value span {
-      font-size: 0.7rem;
-      color: var(--muted);
-    }
+    .score-value { font-size: 1.2rem; color: var(--accent); }
+    .score-value span { font-size: 0.7rem; color: var(--muted); }
 
     .overall-score {
       grid-column: 1 / -1;
@@ -411,9 +267,7 @@
       border-color: var(--accent);
     }
 
-    .overall-score .score-value {
-      font-size: 1.8rem;
-    }
+    .overall-score .score-value { font-size: 1.8rem; }
 
     .verdict-box {
       background: var(--bg);
@@ -430,10 +284,7 @@
       margin-bottom: 0.4rem;
     }
 
-    .verdict-text {
-      font-size: 0.85rem;
-      color: var(--yellow);
-    }
+    .verdict-text { font-size: 0.85rem; color: var(--yellow); }
 
     .next-action-box {
       background: var(--bg);
@@ -442,10 +293,7 @@
       padding: 0.75rem;
     }
 
-    .next-action-text {
-      font-size: 0.85rem;
-      color: var(--accent);
-    }
+    .next-action-text { font-size: 0.85rem; color: var(--accent); }
 
     /* FULL DEBATE */
     #full-debate {
@@ -461,22 +309,11 @@
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
     }
 
-    .full-debate-body {
-      padding: 1rem;
-      font-size: 0.82rem;
-      line-height: 1.7;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
+    .full-debate-body { padding: 1rem; font-size: 0.82rem; line-height: 1.7; }
 
-    .debate-section {
-      margin-bottom: 1.25rem;
-    }
+    .debate-section { margin-bottom: 1.25rem; }
 
     .debate-section-title {
       color: var(--accent);
@@ -486,17 +323,9 @@
       margin-bottom: 0.4rem;
     }
 
-    .debate-section-text {
-      color: var(--text);
-    }
+    .debate-section-text { color: var(--text); white-space: pre-wrap; word-break: break-word; }
 
-    /* SCROLLBAR */
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: var(--border); }
-    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
-
-    /* VIEW MODE (history) */
+    /* VIEW BANNER */
     .view-banner {
       display: none;
       background: var(--accent-dim);
@@ -509,191 +338,86 @@
     }
 
     .view-banner.visible { display: flex; }
+
+    /* SCROLLBAR */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted); }
   </style>
 </head>
 <body>
 
-<!-- AUTH SCREEN -->
-<div id="auth-screen">
-  <div class="auth-box">
-    <h1>&gt; IDEA DEBATER</h1>
-    <p class="sub">multi-agent business analysis</p>
+<header>
+  <h1>&gt; IDEA DEBATER</h1>
+</header>
 
-    <div class="tab-row">
-      <button class="tab-btn active" onclick="showTab('login')">Login</button>
-      <button class="tab-btn" onclick="showTab('register')">Register</button>
+<div class="main">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-header">Past Debates</div>
+    <div class="history-list" id="history-list">
+      <div style="padding:1rem;color:var(--muted);font-size:0.75rem;">Loading...</div>
     </div>
-
-    <div id="login-form">
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="login-email" placeholder="you@example.com" />
-      </div>
-      <div class="form-group">
-        <label>Password</label>
-        <input type="password" id="login-password" placeholder="••••••••" />
-      </div>
-      <button class="btn btn-full" onclick="login()">LOGIN →</button>
-    </div>
-
-    <div id="register-form" style="display:none">
-      <div class="form-group">
-        <label>Email</label>
-        <input type="email" id="reg-email" placeholder="you@example.com" />
-      </div>
-      <div class="form-group">
-        <label>Password</label>
-        <input type="password" id="reg-password" placeholder="min 6 characters" />
-      </div>
-      <button class="btn btn-full" onclick="register()">CREATE ACCOUNT →</button>
-    </div>
-
-    <div class="auth-error" id="auth-error"></div>
   </div>
-</div>
 
-<!-- APP SCREEN -->
-<div id="app-screen">
-  <header>
-    <h1>&gt; IDEA DEBATER</h1>
-    <div class="header-right">
-      <span class="user-email" id="user-email-display"></span>
-      <button class="btn btn-danger" onclick="logout()">LOGOUT</button>
+  <!-- CONTENT -->
+  <div class="content">
+
+    <div class="view-banner" id="view-banner">
+      <span>Viewing saved debate</span>
+      <button class="btn" onclick="newDebate()">NEW DEBATE</button>
     </div>
-  </header>
 
-  <div class="main">
-    <!-- SIDEBAR -->
-    <div class="sidebar">
-      <div class="sidebar-header">Past Debates</div>
-      <div class="history-list" id="history-list">
-        <div style="padding:1rem;color:var(--muted);font-size:0.75rem;">Loading...</div>
+    <!-- INPUT -->
+    <div class="input-area">
+      <label>&gt; Enter your business idea</label>
+      <textarea id="idea-input" placeholder="e.g. An app that lets local restaurants auction off last-minute table reservations to reduce no-shows..."></textarea>
+      <div class="input-actions">
+        <button class="btn" id="run-btn" onclick="runDebate()">RUN DEBATE →</button>
+        <button class="btn" id="clear-btn" onclick="clearDebate()">CLEAR</button>
       </div>
     </div>
 
-    <!-- CONTENT -->
-    <div class="content">
+    <!-- AGENT CARDS -->
+    <div class="agents-grid" id="agents-grid"></div>
 
-      <div class="view-banner" id="view-banner">
-        <span>Viewing saved debate</span>
-        <button class="btn" onclick="newDebate()">NEW DEBATE</button>
-      </div>
-
-      <!-- INPUT -->
-      <div class="input-area" id="input-area">
-        <label>&gt; ENTER YOUR BUSINESS IDEA</label>
-        <textarea id="idea-input" placeholder="e.g. An app that lets local restaurants auction off last-minute table reservations to reduce no-shows..."></textarea>
-        <div class="input-actions">
-          <button class="btn" id="run-btn" onclick="runDebate()">RUN DEBATE →</button>
-          <button class="btn" id="clear-btn" onclick="clearDebate()">CLEAR</button>
-        </div>
-      </div>
-
-      <!-- AGENT CARDS -->
-      <div class="agents-grid" id="agents-grid">
-        <!-- generated by JS -->
-      </div>
-
-      <!-- FULL DEBATE -->
-      <div id="full-debate">
-        <div class="full-debate-header">
-          <span>FULL DEBATE TRANSCRIPT</span>
-        </div>
-        <div class="full-debate-body" id="full-debate-body"></div>
-      </div>
-
+    <!-- FULL DEBATE -->
+    <div id="full-debate">
+      <div class="full-debate-header">FULL DEBATE TRANSCRIPT</div>
+      <div class="full-debate-body" id="full-debate-body"></div>
     </div>
+
   </div>
 </div>
 
 <script>
   const AGENTS_META = [
-    { name: 'Generator', emoji: '💡', role: 'Expands the raw idea into a clear concept' },
-    { name: 'Skeptic',   emoji: '🔥', role: 'Finds the fatal flaws' },
-    { name: 'Researcher',emoji: '🔍', role: 'Names real competitors and market data' },
-    { name: 'Refiner',   emoji: '⚙️', role: 'Sharpens the best version into an MVP' },
-    { name: 'Ranker',    emoji: '📊', role: 'Scores and delivers a verdict' }
+    { name: 'Generator',  emoji: '💡', role: 'Expands the raw idea into a clear concept' },
+    { name: 'Skeptic',    emoji: '🔥', role: 'Finds the fatal flaws' },
+    { name: 'Researcher', emoji: '🔍', role: 'Names real competitors and market data' },
+    { name: 'Refiner',    emoji: '⚙️', role: 'Sharpens the best version into an MVP' },
+    { name: 'Ranker',     emoji: '📊', role: 'Scores and delivers a verdict' }
   ];
 
-  let token = localStorage.getItem('token');
-  let userEmail = localStorage.getItem('userEmail');
   let isRunning = false;
   let agentOutputs = [];
 
-  // ── AUTH ──────────────────────────────────────────────────────────────
-
-  function showTab(tab) {
-    document.querySelectorAll('.tab-btn').forEach((b, i) => {
-      b.classList.toggle('active', (i === 0 && tab === 'login') || (i === 1 && tab === 'register'));
-    });
-    document.getElementById('login-form').style.display = tab === 'login' ? '' : 'none';
-    document.getElementById('register-form').style.display = tab === 'register' ? '' : 'none';
-    document.getElementById('auth-error').textContent = '';
-  }
-
-  async function authRequest(endpoint, email, password) {
-    const res = await fetch(`/api/auth/${endpoint}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, password })
-    });
-    return res.json();
-  }
-
-  async function login() {
-    const email = document.getElementById('login-email').value.trim();
-    const password = document.getElementById('login-password').value;
-    const data = await authRequest('login', email, password);
-    if (data.error) { document.getElementById('auth-error').textContent = data.error; return; }
-    setSession(data.token, data.email);
-  }
-
-  async function register() {
-    const email = document.getElementById('reg-email').value.trim();
-    const password = document.getElementById('reg-password').value;
-    const data = await authRequest('register', email, password);
-    if (data.error) { document.getElementById('auth-error').textContent = data.error; return; }
-    setSession(data.token, data.email);
-  }
-
-  function setSession(t, email) {
-    token = t;
-    userEmail = email;
-    localStorage.setItem('token', t);
-    localStorage.setItem('userEmail', email);
-    document.getElementById('auth-screen').style.display = 'none';
-    document.getElementById('app-screen').style.display = 'flex';
-    document.getElementById('user-email-display').textContent = email;
-    buildAgentCards();
-    loadHistory();
-  }
-
-  function logout() {
-    localStorage.clear();
-    token = null;
-    userEmail = null;
-    document.getElementById('auth-screen').style.display = 'flex';
-    document.getElementById('app-screen').style.display = 'none';
-  }
-
-  // ── AGENT CARDS ───────────────────────────────────────────────────────
+  // ── AGENT CARDS ──────────────────────────────────────────────────────
 
   function buildAgentCards() {
     const grid = document.getElementById('agents-grid');
-    grid.innerHTML = '';
-    AGENTS_META.forEach((a, i) => {
-      grid.innerHTML += `
-        <div class="agent-card ${i === 4 ? 'ranker-card' : ''}" id="card-${i}">
-          <div class="agent-header">
-            <span>${a.emoji}</span>
-            <span class="agent-name">${a.name.toUpperCase()}</span>
-            <span style="color:var(--muted);font-size:0.7rem;margin-left:0.4rem">— ${a.role}</span>
-            <span class="agent-status" id="status-${i}">waiting</span>
-          </div>
-          <div class="agent-body" id="body-${i}">—</div>
-          ${i === 4 ? '<div class="ranker-scores" id="ranker-scores"></div>' : ''}
-        </div>`;
-    });
+    grid.innerHTML = AGENTS_META.map((a, i) => `
+      <div class="agent-card${i === 4 ? ' ranker-card' : ''}" id="card-${i}">
+        <div class="agent-header">
+          <span>${a.emoji}</span>
+          <span class="agent-name">${a.name.toUpperCase()}</span>
+          <span style="color:var(--muted);font-size:0.7rem;margin-left:0.4rem">— ${a.role}</span>
+          <span class="agent-status" id="status-${i}">waiting</span>
+        </div>
+        <div class="agent-body" id="body-${i}">—</div>
+        ${i === 4 ? '<div class="ranker-scores" id="ranker-scores"></div>' : ''}
+      </div>`).join('');
   }
 
   function resetCards() {
@@ -701,7 +425,9 @@
       const card = document.getElementById(`card-${i}`);
       card.classList.remove('active', 'done');
       document.getElementById(`status-${i}`).textContent = 'waiting';
-      document.getElementById(`body-${i}`).textContent = '—';
+      const body = document.getElementById(`body-${i}`);
+      body.textContent = '—';
+      body.style.display = '';
     });
     const rs = document.getElementById('ranker-scores');
     if (rs) { rs.style.display = 'none'; rs.innerHTML = ''; }
@@ -709,71 +435,9 @@
     document.getElementById('full-debate-body').innerHTML = '';
   }
 
-  // ── DEBATE RUN ────────────────────────────────────────────────────────
+  // ── DEBATE ───────────────────────────────────────────────────────────
 
   async function runDebate() {
-    const idea = document.getElementById('idea-input').value.trim();
-    if (!idea) return;
-    if (isRunning) return;
-
-    isRunning = true;
-    agentOutputs = [];
-    document.getElementById('run-btn').disabled = true;
-    document.getElementById('idea-input').disabled = true;
-    document.getElementById('view-banner').classList.remove('visible');
-    resetCards();
-
-    const res = await fetch('/api/debates/run', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
-      body: JSON.stringify({ idea })
-    });
-
-    if (!res.ok || !res.body) {
-      alert('Failed to start debate. Please try again.');
-      resetRunState();
-      return;
-    }
-
-    const reader = res.body.getReader();
-    const decoder = new TextDecoder();
-    let buffer = '';
-    let currentIndex = -1;
-
-    while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
-      buffer += decoder.decode(value, { stream: true });
-
-      const lines = buffer.split('\n');
-      buffer = lines.pop();
-
-      for (const line of lines) {
-        if (line.startsWith('event:')) {
-          // handled with next data line
-        } else if (line.startsWith('data:')) {
-          const raw = line.slice(5).trim();
-          if (!raw) continue;
-          let parsed;
-          try { parsed = JSON.parse(raw); } catch { continue; }
-
-          // peek at previous event line
-          const eventLine = lines[lines.indexOf(line) - 1] || '';
-          const event = eventLine.replace('event:', '').trim();
-          handleSSE(event, parsed, (idx) => { currentIndex = idx; });
-        }
-      }
-    }
-
-    resetRunState();
-    loadHistory();
-  }
-
-  // We need a proper SSE parser — redo with a cleaner approach
-  async function runDebateSSE() {
     const idea = document.getElementById('idea-input').value.trim();
     if (!idea || isRunning) return;
 
@@ -786,15 +450,12 @@
 
     const res = await fetch('/api/debates/run', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${token}`
-      },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ idea })
     });
 
     if (!res.ok || !res.body) {
-      alert('Failed to start debate.');
+      alert('Failed to start debate. Please try again.');
       resetRunState();
       return;
     }
@@ -808,12 +469,10 @@
       if (done) break;
       buf += decoder.decode(value, { stream: true });
 
-      // Process complete SSE blocks (separated by \n\n)
       let boundary;
       while ((boundary = buf.indexOf('\n\n')) !== -1) {
         const block = buf.slice(0, boundary);
         buf = buf.slice(boundary + 2);
-
         let event = '', data = '';
         for (const line of block.split('\n')) {
           if (line.startsWith('event:')) event = line.slice(6).trim();
@@ -833,28 +492,21 @@
   function handleSSEEvent(event, data) {
     if (event === 'agent-start') {
       const { index } = data;
-      const card = document.getElementById(`card-${index}`);
-      card.classList.add('active');
+      document.getElementById(`card-${index}`).classList.add('active');
       document.getElementById(`status-${index}`).textContent = 'thinking...';
-      const body = document.getElementById(`body-${index}`);
-      body.textContent = '';
-      body.innerHTML = '<span class="thinking">█</span>';
+      document.getElementById(`body-${index}`).innerHTML = '<span class="thinking">█</span>';
       agentOutputs[index] = '';
     } else if (event === 'token') {
       const { index, text } = data;
       agentOutputs[index] = (agentOutputs[index] || '') + text;
-      const body = document.getElementById(`body-${index}`);
-      body.textContent = agentOutputs[index];
+      document.getElementById(`body-${index}`).textContent = agentOutputs[index];
     } else if (event === 'agent-done') {
       const { index } = data;
       const card = document.getElementById(`card-${index}`);
       card.classList.remove('active');
       card.classList.add('done');
       document.getElementById(`status-${index}`).textContent = 'done';
-
-      if (index === 4) {
-        renderRankerScores(agentOutputs[4] || '');
-      }
+      if (index === 4) renderRankerScores(agentOutputs[4] || '');
     } else if (event === 'complete') {
       renderFullDebate();
     } else if (event === 'error') {
@@ -868,28 +520,21 @@
     document.getElementById('idea-input').disabled = false;
   }
 
-  // Override the original runDebate with our SSE version
-  document.addEventListener('DOMContentLoaded', () => {
-    document.getElementById('run-btn').onclick = runDebateSSE;
-  });
-
-  // ── RANKER RENDERING ──────────────────────────────────────────────────
+  // ── RANKER ───────────────────────────────────────────────────────────
 
   function parseScores(text) {
     const extract = (label) => {
       const m = text.match(new RegExp(`${label}:\\s*(\\d+(?:\\.\\d+)?)/10`, 'i'));
       return m ? parseFloat(m[1]) : null;
     };
-    const verdictMatch = text.match(/VERDICT:\s*(.+)/i);
-    const nextMatch = text.match(/NEXT ACTION:\s*(.+)/i);
     return {
       demand: extract('DEMAND'),
       buildability: extract('BUILDABILITY'),
       monetization: extract('MONETIZATION'),
       differentiation: extract('DIFFERENTIATION'),
       overall: extract('OVERALL'),
-      verdict: verdictMatch ? verdictMatch[1].trim() : null,
-      nextAction: nextMatch ? nextMatch[1].trim() : null
+      verdict: (text.match(/VERDICT:\s*(.+)/i) || [])[1]?.trim() || null,
+      nextAction: (text.match(/NEXT ACTION:\s*(.+)/i) || [])[1]?.trim() || null
     };
   }
 
@@ -898,7 +543,7 @@
     const container = document.getElementById('ranker-scores');
     if (!container) return;
 
-    const scoreRow = (label, val) => val !== null ? `
+    const scoreItem = (label, val) => val !== null ? `
       <div class="score-item">
         <div class="score-label">${label}</div>
         <div class="score-value">${val}<span>/10</span></div>
@@ -906,10 +551,10 @@
 
     container.innerHTML = `
       <div class="scores-grid">
-        ${scoreRow('Demand', s.demand)}
-        ${scoreRow('Buildability', s.buildability)}
-        ${scoreRow('Monetization', s.monetization)}
-        ${scoreRow('Differentiation', s.differentiation)}
+        ${scoreItem('Demand', s.demand)}
+        ${scoreItem('Buildability', s.buildability)}
+        ${scoreItem('Monetization', s.monetization)}
+        ${scoreItem('Differentiation', s.differentiation)}
         ${s.overall !== null ? `
           <div class="score-item overall-score">
             <div class="score-label">Overall Score</div>
@@ -925,26 +570,22 @@
         <div class="next-action-box">
           <div class="verdict-label">Next Action</div>
           <div class="next-action-text">→ ${s.nextAction}</div>
-        </div>` : ''}
-    `;
+        </div>` : ''}`;
+
     container.style.display = 'block';
-    document.getElementById(`body-4`).style.display = 'none';
+    document.getElementById('body-4').style.display = 'none';
   }
 
   // ── FULL DEBATE ───────────────────────────────────────────────────────
 
   function renderFullDebate(outputs) {
     const src = outputs || agentOutputs;
-    const panel = document.getElementById('full-debate');
-    const body = document.getElementById('full-debate-body');
-    panel.style.display = '';
-
-    body.innerHTML = AGENTS_META.map((a, i) => `
+    document.getElementById('full-debate').style.display = '';
+    document.getElementById('full-debate-body').innerHTML = AGENTS_META.map((a, i) => `
       <div class="debate-section">
         <div class="debate-section-title">${a.emoji} ${a.name}</div>
         <div class="debate-section-text">${escHtml(src[i] || '')}</div>
-      </div>
-    `).join('');
+      </div>`).join('');
   }
 
   function escHtml(s) {
@@ -954,9 +595,7 @@
   // ── HISTORY ───────────────────────────────────────────────────────────
 
   async function loadHistory() {
-    const res = await fetch('/api/debates', {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
+    const res = await fetch('/api/debates');
     if (!res.ok) return;
     const debates = await res.json();
     const list = document.getElementById('history-list');
@@ -965,23 +604,20 @@
       return;
     }
     list.innerHTML = debates.map(d => `
-      <div class="history-item" onclick="loadDebate('${d._id}')">
+      <div class="history-item" onclick="loadDebate('${d._id}', this)">
         <div class="history-idea">${escHtml(d.idea)}</div>
         <div class="history-meta">
           <span>${formatDate(d.createdAt)}</span>
           ${d.scores?.overall != null ? `<span class="score-badge">${d.scores.overall}/10</span>` : ''}
         </div>
-      </div>
-    `).join('');
+      </div>`).join('');
   }
 
-  async function loadDebate(id) {
-    document.querySelectorAll('.history-item').forEach(el => el.classList.remove('active'));
-    event.currentTarget.classList.add('active');
+  async function loadDebate(id, el) {
+    document.querySelectorAll('.history-item').forEach(e => e.classList.remove('active'));
+    el.classList.add('active');
 
-    const res = await fetch(`/api/debates/${id}`, {
-      headers: { 'Authorization': `Bearer ${token}` }
-    });
+    const res = await fetch(`/api/debates/${id}`);
     if (!res.ok) return;
     const debate = await res.json();
 
@@ -995,10 +631,7 @@
       document.getElementById(`body-${i}`).textContent = a.output;
     });
 
-    if (debate.agents[4]) {
-      renderRankerScores(debate.agents[4].output);
-    }
-
+    if (debate.agents[4]) renderRankerScores(debate.agents[4].output);
     renderFullDebate(debate.agents.map(a => a.output));
     document.getElementById('view-banner').classList.add('visible');
   }
@@ -1007,34 +640,23 @@
     document.getElementById('view-banner').classList.remove('visible');
     document.getElementById('idea-input').value = '';
     resetCards();
-    document.querySelectorAll('.history-item').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.history-item').forEach(e => e.classList.remove('active'));
   }
 
   function clearDebate() {
     document.getElementById('idea-input').value = '';
     resetCards();
     document.getElementById('view-banner').classList.remove('visible');
-    document.querySelectorAll('.history-item').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.history-item').forEach(e => e.classList.remove('active'));
   }
 
   function formatDate(iso) {
-    const d = new Date(iso);
-    return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   }
 
   // ── INIT ──────────────────────────────────────────────────────────────
-
-  if (token && userEmail) {
-    setSession(token, userEmail);
-  }
-
-  // Enter key on auth inputs
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' && document.getElementById('auth-screen').style.display !== 'none') {
-      const loginVisible = document.getElementById('login-form').style.display !== 'none';
-      if (loginVisible) login(); else register();
-    }
-  });
+  buildAgentCards();
+  loadHistory();
 </script>
 </body>
 </html>

@@ -1,6 +1,5 @@
 const express = require('express');
 const Anthropic = require('@anthropic-ai/sdk');
-const jwt = require('jsonwebtoken');
 const Debate = require('../models/Debate');
 
 const router = express.Router();
@@ -62,18 +61,6 @@ Max 150 words.`
   }
 ];
 
-function authMiddleware(req, res, next) {
-  const header = req.headers.authorization;
-  if (!header) return res.status(401).json({ error: 'No token' });
-  try {
-    const payload = jwt.verify(header.replace('Bearer ', ''), process.env.JWT_SECRET);
-    req.userId = payload.userId;
-    next();
-  } catch {
-    res.status(401).json({ error: 'Invalid token' });
-  }
-}
-
 function buildUserMessage(idea, previousResults) {
   let msg = `ORIGINAL IDEA: ${idea}\n\n`;
   for (const r of previousResults) {
@@ -101,7 +88,7 @@ function parseRankerScores(text) {
 }
 
 // SSE debate endpoint
-router.post('/run', authMiddleware, async (req, res) => {
+router.post('/run', async (req, res) => {
   const { idea } = req.body;
   if (!idea || !idea.trim()) return res.status(400).json({ error: 'Idea is required' });
 
@@ -143,7 +130,7 @@ router.post('/run', authMiddleware, async (req, res) => {
     const scores = parseRankerScores(rankerOutput);
 
     const debate = await Debate.create({
-      userId: req.userId,
+      userId: null,
       idea,
       agents: results,
       scores: {
@@ -167,9 +154,9 @@ router.post('/run', authMiddleware, async (req, res) => {
 });
 
 // Get debate history
-router.get('/', authMiddleware, async (req, res) => {
+router.get('/', async (req, res) => {
   try {
-    const debates = await Debate.find({ userId: req.userId })
+    const debates = await Debate.find()
       .sort({ createdAt: -1 })
       .select('idea scores verdict createdAt');
     res.json(debates);
@@ -179,9 +166,9 @@ router.get('/', authMiddleware, async (req, res) => {
 });
 
 // Get single debate
-router.get('/:id', authMiddleware, async (req, res) => {
+router.get('/:id', async (req, res) => {
   try {
-    const debate = await Debate.findOne({ _id: req.params.id, userId: req.userId });
+    const debate = await Debate.findById(req.params.id);
     if (!debate) return res.status(404).json({ error: 'Not found' });
     res.json(debate);
   } catch {
